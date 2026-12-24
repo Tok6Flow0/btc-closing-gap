@@ -1,0 +1,41 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "BTC Closing Gap",
+  "summary": "BTC Closing Gap | Quarter-hour BTC perpetual Paper experiment",
+  "kind": "paper-tested",
+  "version": "8.0.0",
+  "markets": [
+    "crypto-perpetuals"
+  ],
+  "venues": {
+    "reads": [
+      "okx",
+      "bybit",
+      "kraken",
+      "gate",
+      "kucoin",
+      "kalshi",
+      "polymarket",
+      "coinbase"
+    ],
+    "trades": [
+      "okx",
+      "bybit",
+      "kraken",
+      "gate",
+      "kucoin"
+    ]
+  },
+  "decision": "ai",
+  "prompt": "STRATEGY.md",
+  "strategyType": "directional",
+  "flow": "flow.json",
+  "license": "MIT",
+  "evidence": [
+    {
+      "mode": "paper",
+      "trades": "evidence/trades.csv",
+      "attestation": "evidence/attestation.json"
+    }
+  ]
+}
