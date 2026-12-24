@@ -3,7 +3,7 @@
   "name": "BTC Closing Gap",
   "summary": "BTC Closing Gap | Quarter-hour BTC perpetual Paper experiment",
   "kind": "paper-tested",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "markets": [
     "crypto-perpetuals"
   ],

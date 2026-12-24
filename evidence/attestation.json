@@ -1,16 +1,16 @@
 {
   "schema": "flusso.attestation/v2",
-  "attestationId": "5a5cc3a1-d832-4c6c-a590-ac90aa566671",
+  "attestationId": "e10b062e-f8c2-43c0-915a-befb94bce926",
   "keyId": "flusso-evidence-76062f58a83c29a5",
-  "issuedAtUtc": "2026-12-24T17:33:59Z",
-  "expiresAtUtc": "2027-03-24T17:33:59Z",
+  "issuedAtUtc": "2026-12-24T20:37:30Z",
+  "expiresAtUtc": "2027-03-24T20:37:30Z",
   "repository": {
     "id": 1510436211,
     "fullName": "Tok6Flow0/btc-closing-gap"
   },
   "strategy": {
-    "version": 8,
-    "promptSha256": "bb31ebabb7b65bd77e7c1fc01f67e79b71a192849ebf61628b6aedc9f5c92efb"
+    "version": 9,
+    "promptSha256": "1590abf858db564aab587953e1cb67a096062be62ce8dc6708952e73b570e149"
   },
   "mode": "paper",
   "window": {
