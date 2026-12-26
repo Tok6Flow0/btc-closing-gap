@@ -30,3 +30,13 @@ test('block comparison excludes unmatched quarters', () => {
   const after=[...before.map(x=>({...x,bps:-3})),{q:30000,bps:100,side:1}];
   assert.deepEqual(paired(before,after),{count:3,changes:0,blocks:2,delta:2,interval:[2,2]});
 });
+
+import { passive } from '../research/passive.mjs';
+test('an intrabar touch does not imply a fill at a sampled close', () => {
+  const input=data();
+  input.rows[0].first={side:1};
+  input.bars[360]=[100,100,99.8,100,1];
+  assert.equal(passive(input,'extreme').length,1);
+  assert.equal(passive(input,'minute').length,0);
+  assert.equal(passive(input,'last').length,0);
+});
