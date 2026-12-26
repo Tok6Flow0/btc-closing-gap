@@ -15,9 +15,9 @@
   ],
   "nodes": [
     {"id":"trigger","kind":"trigger","title":"Each evaluation cycle"},
-    {"id":"spot","kind":"condition","title":"Follow two 70% favorites or fade weaker pooled odds"},
-    {"id":"vol","kind":"condition","title":"Fresh spot and volume, perpetual spread up to 3 bp"},
-    {"id":"risk","kind":"risk","title":"1×, 2×, 4×, 5× with a four-hour drawdown limit"},
+    {"id":"spot","kind":"condition","title":"Follow strong books, fade weak ones, override on a high-volume spot gap"},
+    {"id":"vol","kind":"condition","title":"Check fresh quotes and feasible lots at minute 5, then minute 10 if unused"},
+    {"id":"risk","kind":"risk","title":"One entry per quarter, recovery up to 5×, four-hour and daily limits"},
     {"id":"watch","kind":"order","title":"Place limit order on OKX","venue":"okx","orderType":"limit","lane":"okx"},
     {"id":"limitbybit","kind":"order","title":"Place limit order on bybit","venue":"bybit","orderType":"limit","lane":"bybit"},
     {"id":"limitkraken","kind":"order","title":"Place limit order on Kraken","venue":"kraken","orderType":"limit","lane":"kraken"},
@@ -28,7 +28,7 @@
     {"id":"limitkraken-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
     {"id":"limitgate-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
     {"id":"limitkucoin-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"record","kind":"record","title":"Flusso Paper settlements, fees and virtual savings"},
+    {"id":"record","kind":"record","title":"Record baseline, volume gap, break-even, fees and exit delay"},
     {"id":"no-trade","kind":"end","title":"No trade this cycle"}
   ],
   "outputs": [
