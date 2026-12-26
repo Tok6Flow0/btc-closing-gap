@@ -23,3 +23,10 @@ test('stop at worse open and skip incomplete paths', () => {
   delete input.bars[780];
   assert.equal(summary(simulate(input)).meanBp,null);
 });
+
+import { paired } from '../research/uncertainty.mjs';
+test('block comparison excludes unmatched quarters', () => {
+  const before=[0,900,18000].map(q=>({q,bps:-5,side:-1}));
+  const after=[...before.map(x=>({...x,bps:-3})),{q:30000,bps:100,side:1}];
+  assert.deepEqual(paired(before,after),{count:3,changes:0,blocks:2,delta:2,interval:[2,2]});
+});
