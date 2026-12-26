@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { simulate, summary } from '../research/replay.mjs';
+
+const data = () => ({rows:[{q:0,first:null,second:{side:1}}],
+  bars:Object.fromEntries(Array.from({length:11},(_,i)=>[360+i*60,[100,100,100,100,1]]))});
+test('use a new observation after a skip and never double count', () => {
+  const input=data();
+  assert.equal(simulate(input,{rule:'baseline'}).length,0);
+  const events=simulate(input);
+  assert.equal(events[0].bps,-10);
+  assert.equal(summary(events).second,1);
+  input.rows[0].first={side:-1};
+  assert.equal(simulate(input).length,1);
+  assert.equal(simulate(input)[0].side,-1);
+});
+test('stop at worse open and skip incomplete paths', () => {
+  const input=data();
+  input.bars[720]=[98,98,97,98,2];
+  const [event]=simulate(input);
+  assert.equal(event.close,780);
+  assert.ok(event.bps < -209);
+  delete input.bars[780];
+  assert.equal(summary(simulate(input)).meanBp,null);
+});
