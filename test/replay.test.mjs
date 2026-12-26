@@ -40,3 +40,14 @@ test('an intrabar touch does not imply a fill at a sampled close', () => {
   assert.equal(passive(input,'minute').length,0);
   assert.equal(passive(input,'last').length,0);
 });
+
+import {compare} from '../research/compare.mjs';
+test('combined comparisons reject double counts and preserve the recovery rung across files',()=>{
+  function segment(q) {
+    const first={side:1,baseline:1};
+    const bars=Object.fromEntries(Object.entries(data().bars).map(([t,v])=>[Number(t)+q,v]));
+    return {bars, rows:[{q,first}]};
+  }
+  assert.throws(()=>compare([segment(0),segment(0)]));
+  assert.equal(compare([segment(0),segment(1800)]).revised.net,-.30);
+});
