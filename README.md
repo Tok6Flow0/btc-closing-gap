@@ -8,17 +8,17 @@ A trading strategy written as a prompt for an AI, published from [Flusso](https:
 | --- | --- |
 | Tier | Paper tested |
 | Market | Crypto perpetuals |
-| Decides by | AI judgment |
+| Decision method | AI judgment |
 | Reads | okx, bybit, kraken, gate, kucoin, kalshi, polymarket, coinbase |
-| Trades on | okx, bybit, kraken, gate, kucoin |
+| Trades | okx, bybit, kraken, gate, kucoin |
 | Version | 10 |
 
 ## Files
 
-- `STRATEGY.md` is the strategy: the whole prompt, as its author wrote it.
+- `STRATEGY.md` is the full strategy prompt.
 - `flow.json` is its flow chart as data. Flusso Community draws it.
 - `flusso.json` describes it for Flusso Community.
-- `evidence/trades.csv` is the trade record this tier is listed on. `evidence/attestation.json` and `evidence/attestation.sig` are Flusso's signature over it. Until Flusso has signed a record, Community lists the strategy as a Prompt.
+- `evidence/trades.csv` is the trade record for this tier. `evidence/attestation.json` and `evidence/attestation.sig` are Flusso's signature over it. Until Flusso has signed a record, Community lists the strategy as a Prompt.
 
 ## Use it
 
