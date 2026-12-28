@@ -1,9 +1,9 @@
 {
   "schema": "flusso.attestation/v2",
-  "attestationId": "a62bba67-d7bf-40a0-9b86-03c9e99e4eeb",
+  "attestationId": "391f47e3-c45b-457d-abff-e560936a7967",
   "keyId": "flusso-evidence-76062f58a83c29a5",
-  "issuedAtUtc": "2026-12-27T18:07:38Z",
-  "expiresAtUtc": "2027-03-27T18:07:38Z",
+  "issuedAtUtc": "2026-12-28T18:08:00Z",
+  "expiresAtUtc": "2027-03-28T18:08:00Z",
   "repository": {
     "id": 1510436211,
     "fullName": "Tok6Flow0/btc-closing-gap"
@@ -15,27 +15,27 @@
   "mode": "paper",
   "window": {
     "fromUtc": "2026-12-22T00:50:27Z",
-    "toUtc": "2026-12-27T04:30:26Z",
+    "toUtc": "2026-12-28T09:15:21Z",
     "completeHistory": true
   },
   "trades": {
     "path": "evidence/trades.csv",
-    "sha256": "905f2c62199fb1795198aae4ef442f64f49d7bb641d677b2e905575bdb52a8e7",
-    "rows": 41,
+    "sha256": "40be4242fd98e01642e908fdc9bd4477ca89faced9b58ebb08ad6c8e4c929cd2",
+    "rows": 46,
     "columns": "opened_at_utc,closed_at_utc,market,venue,side,result"
   },
   "summary": {
-    "tradeCount": 41,
-    "wins": 12,
-    "losses": 29,
+    "tradeCount": 46,
+    "wins": 14,
+    "losses": 32,
     "flat": 0,
     "resultBasis": "realized_net_of_trading_fees_excluding_funding",
     "tradeReturn": null,
     "paperReturn": {
-      "returnPct": -0.1734,
+      "returnPct": -0.1899,
       "basis": "closed_realized_net_of_trading_fees_over_starting_notional",
       "startingNotional": 10000,
-      "net": -17.34,
+      "net": -18.99,
       "currency": "USD"
     }
   }
