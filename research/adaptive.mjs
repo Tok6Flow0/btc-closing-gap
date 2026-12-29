@@ -16,29 +16,32 @@ function outcome(bars, q, start, end, side, takeProfit, frictionBps) {
   const limit = entry * (1 + side * .00025);
   const stop = limit * (1 - side * .005);
   const target = limit * (1 + side * .0025);
-  let exit = bars[end][0], reason = 'time';
+  let exit = bars[end][0], close = end, reason = 'time';
   for (let t = start; t < end; t += 60) {
     const [open, high, low] = bars[t];
     if (side === 1 ? low <= stop : high >= stop) {
       exit = side * (open - stop) < 0 ? open : stop;
+      close = t + 60;
       reason = 'stop';
       break;
     }
     if (takeProfit && (side === 1 ? high >= target : low <= target)) {
       exit = target;
+      close = t + 60;
       reason = 'target';
       break;
     }
   }
-  const {net} = economics({side, entry, exit, entryBps:5, exitBps:5, frictionBps});
-  return {q, side, second:start === q + 660, reason, bps:net};
+  const {net, raw, fees} = economics({side, entry, exit, entryBps:5, exitBps:5, frictionBps});
+  return {q, decision:start-60, close, side, second:start === q + 660, reason,
+    bps:net, raw, fees, frictionBps, turnover:1 + exit / entry};
 }
 
 // Supply chronological OKX archives. Count a shared boundary quarter once,
 // using the first archive with a signal, without screening for its outcome.
 export function replayAdaptive(periods, {lag=60, frictionBps=0}={}) {
   if (![0,60,120].includes(lag)) throw new RangeError('Exit lag');
-  const series = {v11:[], adaptive:[], adaptiveTarget:[]};
+  const series = {mixed:[], follow:[], v11:[], adaptive:[], adaptiveTarget:[]};
   let previous = -Infinity, lastSignal = -Infinity, quarters = 0, decisions = 0;
   const history = [];
   for (const {rows, bars} of periods) {
@@ -67,6 +70,8 @@ export function replayAdaptive(periods, {lag=60, frictionBps=0}={}) {
       }
       if (!complete) continue;
       const trade = (s, tp=false) => outcome(bars, q, start, end, s, tp, frictionBps);
+      series.mixed.push(trade(edge.baseline));
+      series.follow.push(trade(edge.direction));
       series.v11.push(trade(edge.side));
       series.adaptive.push(trade(side));
       series.adaptiveTarget.push(trade(side, true));

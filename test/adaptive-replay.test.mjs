@@ -4,7 +4,7 @@ import { describe, replayAdaptive } from '../research/adaptive.mjs';
 
 const bar = price => [price,price,price,price,1];
 function sample(q, side=1, direction=side) {
-  const rows = [{q, first:{side,direction}}];
+  const rows = [{q, first:{side,direction,baseline:side}}];
   const bars = Object.fromEntries(Array.from({length:11}, (_,i) => [q+360+i*60, bar(100)]));
   return {rows,bars};
 }
@@ -57,7 +57,7 @@ test('prior disagreement marks survive missing paths and stop exits without look
 
 test('second looks use their own entry, shared boundaries count once and gaps stay missing', () => {
   const input = sample(0);
-  input.rows[0] = {q:0,first:null,second:{side:-1,direction:-1}};
+  input.rows[0] = {q:0,first:null,second:{side:-1,direction:-1,baseline:1}};
   input.bars[360] = bar(80);
   const result = describe(replayAdaptive([input,input]));
   assert.equal(result.quarters,1);
@@ -72,4 +72,21 @@ test('second looks use their own entry, shared boundaries count once and gaps st
   assert.equal(gap.v11.meanNetBp,null);
   assert.equal(gap.adaptive.winPct,null);
   assert.equal(gap.adaptiveTargetVsV11,null);
+});
+
+test('matched controls use the same second look and stop clock', () => {
+  const input = sample(0);
+  input.rows[0] = {q:0,first:null,second:{side:1,direction:-1,baseline:-1}};
+  input.bars[660] = [100,101,100,100,1];
+  const {series} = replayAdaptive([input]);
+  for (const key of ['mixed','follow','v11','adaptive','adaptiveTarget']) {
+    const [trade] = series[key];
+    assert.equal(trade.decision,600);
+    assert.ok(Math.abs(trade.fees-5*trade.turnover)<1e-10);
+    assert.equal(trade.raw-trade.fees,trade.bps);
+  }
+  assert.equal(series.follow[0].reason,'stop');
+  assert.equal(series.mixed[0].close,720);
+  assert.equal(series.adaptiveTarget[0].close,720);
+  assert.equal(series.v11[0].close,960);
 });
