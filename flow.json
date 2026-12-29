@@ -15,7 +15,7 @@
   ],
   "nodes": [
     {"id":"trigger","kind":"trigger","title":"Each evaluation cycle"},
-    {"id":"spot","kind":"condition","title":"Follow strong books, fade weak ones, override on a high-volume spot gap"},
+    {"id":"spot","kind":"condition","title":"Use the last 24 hours of completed disagreements to choose the side"},
     {"id":"vol","kind":"condition","title":"Check fresh quotes and feasible lots at minute 5, then minute 10 if unused"},
     {"id":"risk","kind":"risk","title":"One entry per quarter, 5× cap, drawdown alerts only in Paper"},
     {"id":"watch","kind":"order","title":"Place limit order on OKX","venue":"okx","orderType":"limit","lane":"okx"},
@@ -23,12 +23,12 @@
     {"id":"limitkraken","kind":"order","title":"Place limit order on Kraken","venue":"kraken","orderType":"limit","lane":"kraken"},
     {"id":"limitgate","kind":"order","title":"Place limit order on Gate.io","venue":"gate","orderType":"limit","lane":"gate"},
     {"id":"limitkucoin","kind":"order","title":"Place limit order on KuCoin","venue":"kucoin","orderType":"limit","lane":"kucoin"},
-    {"id":"watch-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"limitbybit-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"limitkraken-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"limitgate-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"limitkucoin-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"maxHoldingMinutes":10},
-    {"id":"record","kind":"record","title":"Record baseline, volume gap, break-even, fees and exit delay"},
+    {"id":"watch-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"takeProfitPct":0.25,"maxHoldingMinutes":10},
+    {"id":"limitbybit-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"takeProfitPct":0.25,"maxHoldingMinutes":10},
+    {"id":"limitkraken-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"takeProfitPct":0.25,"maxHoldingMinutes":10},
+    {"id":"limitgate-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"takeProfitPct":0.25,"maxHoldingMinutes":10},
+    {"id":"limitkucoin-exit","kind":"exit","title":"Exit the position","stopLossPct":0.5,"takeProfitPct":0.25,"maxHoldingMinutes":10},
+    {"id":"record","kind":"record","title":"Record both signals, reference returns, fees, exit type and net result"},
     {"id":"no-trade","kind":"end","title":"No trade this cycle"}
   ],
   "outputs": [

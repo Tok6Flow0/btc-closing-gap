@@ -11,7 +11,7 @@ A trading strategy written as a prompt for an AI, published from [Flusso](https:
 | Decision method | AI judgment |
 | Reads | okx, bybit, kraken, gate, kucoin, kalshi, polymarket, coinbase |
 | Trades | okx, bybit, kraken, gate, kucoin |
-| Version | 11 |
+| Version | 12 |
 
 ## Files
 
