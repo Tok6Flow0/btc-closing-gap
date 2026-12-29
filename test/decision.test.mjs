@@ -37,3 +37,17 @@ test('mode, fee, and source failures do not produce a proposal',()=>{
   x.feed.clocks[1]-=31;
   assert.equal(decision(x).skip,'expired');
 });
+test('both exits and cost check follow the final side',()=>{
+  for (const side of [1,-1]) {
+    const x=inputs();
+    x.feed.k=x.feed.p=side===1?.55:.45;
+    x.history=Array.from({length:8},(_,i)=>({q:9000-900*(i+1),value:1}));
+    const {best,edge,targetNetBps}=decision(x);
+    assert.equal(edge.side,side);
+    assert.ok((best.takeProfitPrice/best.limitPrice-1)*side>=.0025-1e-10);
+    assert.ok((best.limitPrice-best.stopLossPrice)*side>0);
+    assert.ok(targetNetBps>14.9);
+    x.book.model.futuresTakerFeeBps=15;
+    assert.equal(decision(x).skip,'target-cost');
+  }
+});
