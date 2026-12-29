@@ -55,23 +55,31 @@ export function simulate({rows,bars}, {rule='revised',lag=60,frictionBps=0}={}) 
       }
     }
     const cost=economics({side,entry,exit,entryBps:5,exitBps:5,frictionBps});
-    // A late quote cannot bypass a pause covering the primary slot.
+    // Historical v10 eligibility was anchored to the primary slot for both looks.
     events.push({q,decision:q+300,close,bps:cost.net,second:!first,side});
   }
   return events;
 }
 
-export function summary(events) {
-  const path = replayRisk(events);
-  return { windows:events.length, second:events.filter(x=>x.second).length,
+export function summary(events, riskVersion='v11') {
+  const path = replayRisk(events,100,riskVersion);
+  return { riskVersion, windows:events.length, second:events.filter(x=>x.second).length,
+    fourHourAlerts:path.alerts.filter(x=>x.period==='fourHour').length,
+    dailyAlerts:path.alerts.filter(x=>x.period==='daily').length,
     meanBp:events.length ? Number((events.reduce((s,x)=>s+x.bps,0)/events.length).toFixed(3)): null,
     trades:path.count, net:Number(path.net.toFixed(2)) };
 }
 
+export function replayArgs(args) {
+  const historical=args[0]==='--v10';
+  return {riskVersion:historical?'v10':'v11', inputs:historical?args.slice(1):args};
+}
+
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const data=prepare(process.argv[2],process.argv[3]);
+  const {riskVersion,inputs}=replayArgs(process.argv.slice(2));
+  const data=prepare(...inputs);
   for (const rule of ['follow','baseline','overlay','revised']) {
     for (const [lag,frictionBps] of [[60,0],[0,0],[120,0],[60,2]])
-      console.log(rule, lag, frictionBps, summary(simulate(data,{rule,lag,frictionBps})));
+      console.log(rule, lag, frictionBps, summary(simulate(data,{rule,lag,frictionBps}),riskVersion));
   }
 }

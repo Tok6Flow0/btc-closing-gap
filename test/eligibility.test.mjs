@@ -13,8 +13,22 @@ test('permit a new read after a confirmed refusal, never after an accepted or un
     assert.equal(target(second,risk,[{kind:'limit',status,createdAtUtc:new Date(1200000).toISOString()}],[]),null);
   assert.equal(target(second,risk,[],[{status:'open'}]),null);
 });
-test('second look cannot bypass a risk stop or size from missing values',()=>{
-  for(const change of [{pause:1201},{base:801},{rung:8},{dailyDD:1.95},{drawdown:1.5},{drawdown:null}])
-    assert.equal(target(second,{...risk,...change},[],[]),null);
-  assert.equal(target(second,{...risk,base:800},[],[]),4000);
+test('drawdown alerts leave the primary and second decisions eligible at the same rung',()=>{
+  for (const phase of [300,600]) {
+    const window={...second,phase};
+    for (const change of [{dailyDD:1.95},{drawdown:'1.5'},{dailyDD:'3.25',drawdown:2.25}])
+      assert.equal(target(window,{...risk,pause:0,...change},[],[]),500);
+    assert.equal(target(window,{...risk,base:800,drawdown:12,dailyDD:15.6},[],[]),4000);
+  }
+});
+test('external restrictions, unknown outcomes and incomplete data still block both decisions',()=>{
+  const alert={...risk,dailyDD:3,drawdown:2};
+  for (const phase of [300,600]) {
+    const window={...second,phase};
+    for (const change of [{pause:1201},{pause:null},{base:801},{rung:8},{drawdown:null},
+      {dailyDD:''},{dailyDD:-1},{drawdown:Infinity},{locks:[[1200,'unknown']]}])
+      assert.equal(target(window,{...alert,...change},[],[]),null);
+    assert.equal(target(window,alert,[],[{status:'open'}]),null);
+    assert.equal(target(window,alert,[{kind:'limit',status:'filled',createdAtUtc:new Date(1200000).toISOString()}],[]),null);
+  }
 });

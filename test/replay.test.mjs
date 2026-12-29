@@ -1,9 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulate, summary } from '../research/replay.mjs';
+import { simulate, summary, replayArgs } from '../research/replay.mjs';
 
 const data = () => ({rows:[{q:0,first:null,second:{side:1}}],
   bars:Object.fromEntries(Array.from({length:11},(_,i)=>[360+i*60,[100,100,100,100,1]]))});
+test('default replay counts crossings and v10 requires an explicit historical switch',()=>{
+  const events=[{decision:15000,close:15600,bps:-200},{decision:15900,close:16500,bps:10}];
+  const inputs=['earlier','later'];
+  assert.deepEqual(replayArgs(inputs),{riskVersion:'v11',inputs});
+  const historical=replayArgs(['--v10',...inputs]);
+  assert.deepEqual(historical,{riskVersion:'v10',inputs});
+  const current=summary(events);
+  assert.equal(current.fourHourAlerts,1);
+  assert.equal(current.dailyAlerts,1);
+  assert.equal(current.trades,2);
+  assert.equal(summary(events,historical.riskVersion).trades,1);
+});
 test('use a new observation after a skip and never double count', () => {
   const input=data();
   assert.equal(simulate(input,{rule:'baseline'}).length,0);

@@ -38,3 +38,10 @@ test('only the five perpetual venues are routed through the risk gate',()=>{
     assert.equal(exit.maxHoldingMinutes,10);
   }
 });
+
+test('the published Paper procedure and flow both describe drawdown alerts',()=>{
+  const procedure=read(manifest.prompt);
+  assert.match(procedure,/drawdowns are alerts only/i);
+  assert.match(flow.nodes.find(node=>node.id==='risk').title,/drawdown alerts only/i);
+  assert.match(procedure,/1[.]5% of B over four hours or 1[.]95% of B for the day/);
+});

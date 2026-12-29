@@ -1,6 +1,6 @@
 // Counterfactual fill sensitivity only. Candle extrema cannot reconstruct
 // the sequence of executable bid/ask observations made by a Paper worker.
-import {prepare, summary} from './replay.mjs';
+import {prepare, summary, replayArgs} from './replay.mjs';
 import {economics} from '../lib/economics.mjs';
 import {pathToFileURL} from 'node:url';
 
@@ -42,6 +42,7 @@ export function passive({bars,rows}, sample) {
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const data=prepare(process.argv[2],process.argv[3]);
-  for(const mode of ['extreme','minute','last']) console.log(mode,summary(passive(data,mode)));
+  const {riskVersion,inputs}=replayArgs(process.argv.slice(2));
+  const data=prepare(...inputs);
+  for(const mode of ['extreme','minute','last']) console.log(mode,summary(passive(data,mode),riskVersion));
 }

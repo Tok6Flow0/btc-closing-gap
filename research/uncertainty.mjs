@@ -1,7 +1,7 @@
 import { prepare, simulate } from './replay.mjs';
 import { pathToFileURL } from 'node:url';
 
-// Match decisions before risk throttles. Resample four-hour groups to preserve
+// Match decisions before sizing. Resample four-hour groups to preserve
 // local dependence within each group. The interval is exploratory.
 export function paired(before, after) {
   const old = new Map(before.map(x => [x.q,x]));

@@ -28,10 +28,12 @@ test('a second decision uses new data, unchanged sizing and the original exit',(
 test('mode, fee, and source failures do not produce a proposal',()=>{
   for (const field of [{simulated:false},{venueOrders:true},{model:{}}]) {
     const x=inputs();
+    Object.assign(x.risk,{dailyDD:3,drawdown:3});
     Object.assign(x.book,field);
     assert.ok(decision(x).skip);
   }
   const x=inputs();
+  Object.assign(x.risk,{dailyDD:3,drawdown:3});
   x.feed.clocks[1]-=31;
   assert.equal(decision(x).skip,'expired');
 });
