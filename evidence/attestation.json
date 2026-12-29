@@ -1,41 +1,41 @@
 {
   "schema": "flusso.attestation/v2",
-  "attestationId": "391f47e3-c45b-457d-abff-e560936a7967",
+  "attestationId": "b8e449b0-c83f-4b15-ab06-4ab355916ab0",
   "keyId": "flusso-evidence-76062f58a83c29a5",
-  "issuedAtUtc": "2026-12-28T18:08:00Z",
-  "expiresAtUtc": "2027-03-28T18:08:00Z",
+  "issuedAtUtc": "2026-12-29T14:18:27Z",
+  "expiresAtUtc": "2027-03-29T14:18:27Z",
   "repository": {
     "id": 1510436211,
     "fullName": "Tok6Flow0/btc-closing-gap"
   },
   "strategy": {
-    "version": 10,
-    "promptSha256": "cace516869f90a97fe12ff32c92d608d3b441db7fb63c6ab716182acad3cdcd3"
+    "version": 11,
+    "promptSha256": "3d14c312e7a2871546f22d046aa83a4710dd65eaaa62596be3e7ea4165650c09"
   },
   "mode": "paper",
   "window": {
     "fromUtc": "2026-12-22T00:50:27Z",
-    "toUtc": "2026-12-28T09:15:21Z",
+    "toUtc": "2026-12-29T05:30:47Z",
     "completeHistory": true
   },
   "trades": {
     "path": "evidence/trades.csv",
-    "sha256": "40be4242fd98e01642e908fdc9bd4477ca89faced9b58ebb08ad6c8e4c929cd2",
-    "rows": 46,
+    "sha256": "d6118f6651cca86386418cd0fba758a5e79034d5b0b5231cd886d938d45a8932",
+    "rows": 52,
     "columns": "opened_at_utc,closed_at_utc,market,venue,side,result"
   },
   "summary": {
-    "tradeCount": 46,
-    "wins": 14,
-    "losses": 32,
+    "tradeCount": 52,
+    "wins": 16,
+    "losses": 36,
     "flat": 0,
     "resultBasis": "realized_net_of_trading_fees_excluding_funding",
     "tradeReturn": null,
     "paperReturn": {
-      "returnPct": -0.1899,
+      "returnPct": -0.2087,
       "basis": "closed_realized_net_of_trading_fees_over_starting_notional",
       "startingNotional": 10000,
-      "net": -18.99,
+      "net": -20.87,
       "currency": "USD"
     }
   }

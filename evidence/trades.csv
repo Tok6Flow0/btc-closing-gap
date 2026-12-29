@@ -45,3 +45,9 @@ opened_at_utc,closed_at_utc,market,venue,side,result
 2026-12-28T04:35:23Z,2026-12-28T04:45:16Z,kucoin:XBTUSDTM,paper,short,loss
 2026-12-28T08:51:00Z,2026-12-28T09:00:18Z,kucoin:XBTUSDTM,paper,short,gain
 2026-12-28T09:05:34Z,2026-12-28T09:15:21Z,kucoin:XBTUSDTM,paper,long,loss
+2026-12-29T04:06:23Z,2026-12-29T04:15:41Z,kucoin:XBTUSDTM,paper,long,gain
+2026-12-29T04:20:47Z,2026-12-29T04:30:55Z,kucoin:XBTUSDTM,paper,short,loss
+2026-12-29T04:35:47Z,2026-12-29T04:45:45Z,kucoin:XBTUSDTM,paper,long,loss
+2026-12-29T04:50:52Z,2026-12-29T05:00:41Z,kucoin:XBTUSDTM,paper,short,gain
+2026-12-29T05:05:54Z,2026-12-29T05:15:43Z,kucoin:XBTUSDTM,paper,short,loss
+2026-12-29T05:20:50Z,2026-12-29T05:30:47Z,kucoin:XBTUSDTM,paper,short,loss
