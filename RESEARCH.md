@@ -20,6 +20,22 @@ Direction changed in 273 windows. The target added 58 wins but only 0.033 bp to 
 
 Each trade has equal weight before sizing. Use the next minute open as the fill, offset the limit 2.5 bp in the trade direction and charge 5 bp on each fill. A minute touching both barriers counts as a stop. Gaps through the stop use the worse open. The main comparison assumes a 60-second time-exit delay. With zero or 120 seconds of delay, v12 averaged −8.938 or −8.837 bp respectively. Another 2 bp of round-trip costs put the 60-second case at −10.677 bp. The market data and execution limitations below apply. The historical pauses and sizing simulations below are separate experiments.
 
+## Fees and position sizing
+
+The [sizing comparison](research/sizing.mjs) uses the same 1,414 paths and 60-second delay. Both portfolios start at $100 with no daily scaling. One stays at $100. The other uses the published loss recovery rules, starts with no outstanding loss and carries its state across all three archives. These are hypothetical USD-equivalent totals.
+
+| Rule | Mean gross bp | Mean net bp | Fixed $100 net | Ladder net | Trades at $500 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original mixed direction | −0.311 | −10.311 | −$145.80 | −$728.29 | 1,409 |
+| Follow both books | +0.171 | −9.829 | −$138.98 | −$694.68 | 1,409 |
+| v11 | +0.480 | −9.520 | −$134.61 | −$672.34 | 1,409 |
+| Adaptive direction alone | +1.291 | −8.710 | −$123.15 | −$615.04 | 1,409 |
+| v12 with target | +1.324 | −8.677 | −$122.69 | −$611.18 | 1,407 |
+
+For equal entry notionals, the break-even fee per fill in bp equals the sum of gross returns in bp less extra friction, divided by the sum of (1 + exit price / entry price). On the v12 paths this was 0.662 bp per fill. The replay charged 5 bp. Changing the fee in this calculation holds every fill and price fixed. It cannot predict execution quality with a different order type.
+
+The ladder paid $704.81 of modeled v12 fees. It spent 99.5% of trades at the maximum rung because wins seldom erased the accumulated loss. It increased the dollar loss almost fivefold on the same entries. A higher win rate alone does not establish that the sizing rule helps.
+
 ## Drawdown alerts in v11 and v12
 
 The trial checks every five minutes. The four-hour alert triggers when losses from the trailing peak reach 1.5% of the daily base. The daily alert triggers at 1.95% from the peak since midnight in Barbados (04:00 UTC). Both calculations use settled returns after fees and include zero as a possible peak. At a $100 base the thresholds are $1.50 and $1.95.
@@ -74,6 +90,7 @@ The replay, passive and compare scripts default to the v11 ledger. Each summary 
 ```sh
 node --test
 node research/adaptive.mjs ./earlier ./later ./recent
+node research/sizing.mjs ./earlier ./later ./recent
 node research/replay.mjs ./earlier okx
 node research/replay.mjs ./later okx
 node research/uncertainty.mjs ./later okx
