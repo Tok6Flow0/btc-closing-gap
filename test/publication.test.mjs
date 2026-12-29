@@ -35,6 +35,7 @@ test('only the five perpetual venues are routed through the risk gate',()=>{
     const exit=flow.nodes.find(x=>x.kind==='exit' &&
       flow.edges.some(e=>e.from===order.id && e.to===x.id));
     assert.equal(exit.stopLossPct,.5);
+    assert.equal(exit.takeProfitPct,.25);
     assert.equal(exit.maxHoldingMinutes,10);
   }
 });

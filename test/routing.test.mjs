@@ -20,6 +20,10 @@ test('all rungs respect native increments, limit bounds, and protective stop',()
     assert.ok(x.notional<=budget);
     assert.ok((x.limitPrice-x.stopLossPrice)*side>0);
     assert.ok(Math.abs(x.stopLossPrice/x.limitPrice-1)<=.005+1e-10);
+    const extra=side*(x.takeProfitPrice-x.limitPrice)-.0025*x.limitPrice;
+    assert.ok(extra>=-1e-8 && extra<m.priceIncrement+1e-8);
+    const ticks=x.takeProfitPrice/m.priceIncrement;
+    assert.ok(Math.abs(ticks-Math.round(ticks))<1e-8);
     assert.ok(Number.isInteger(x.quantity));
     assert.ok(Math.abs(x.limitPrice/book.bid-1)<.0003);
   }
