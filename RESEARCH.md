@@ -14,7 +14,7 @@ The order attaches a 0.25% profit target and a 0.5% stop to the limit price. The
 | Adaptive direction alone | 439 | 31.05% | −8.710 |
 | v12 with target | 497 | 35.15% | −8.677 |
 
-Direction changed in 273 windows. The target added 58 wins but only 0.033 bp to mean net return. The combined improvement of 0.844 bp had an exploratory 95% interval of −0.416 to +2.063 bp across 10,000 paired resamples of 92 four-hour blocks. A worse result remains plausible. Several variants were tested on these data, so this comparison cannot establish a profitable edge.
+Direction changed in 273 windows. The target added 58 wins but only 0.033 bp to mean net return. Across 10,000 paired resamples of 92 four-hour blocks, the win rate rose by 6.44 percentage points with an exploratory 95% interval of +4.48 to +8.44 points. Mean net return improved by 0.844 bp with a 95% interval of −0.416 to +2.063 bp. A worse net result remains plausible. Several variants were tested on these data, so this comparison cannot establish a profitable edge.
 
 [The replay](research/adaptive.mjs) covers three archives from Dec 14–29, 2026. Quarter closes in the third archive run from Dec 26 at 17:30 UTC through Dec 29 at 16:30 UTC. There were 1,642 unique quarters, 1,417 decisions and three missing price paths. Four of the priced decisions were second looks. With the third archive alone and no preceding history, v11 won 67 of 283 windows at −10.235 bp on average. Version 12 won 74 at −9.495 bp.
 

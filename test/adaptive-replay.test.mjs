@@ -72,6 +72,21 @@ test('second looks use their own entry, shared boundaries count once and gaps st
   assert.equal(gap.v11.meanNetBp,null);
   assert.equal(gap.adaptive.winPct,null);
   assert.equal(gap.adaptiveTargetVsV11,null);
+  assert.equal(gap.winRateDeltaPctPoints,null);
+});
+
+test('win-rate intervals pair the same net wins and losses in percentage points',()=>{
+  const periods=[0,14400,28800].map(q=>sample(q));
+  // After the target is touched, two paths reverse and one remains profitable.
+  for(const {rows:[{q}],bars} of periods) bars[q+420]=[100,101,100,100,1];
+  periods[2].bars[28800+960]=bar(100.3);
+  const summary=describe(replayAdaptive(periods));
+  const diff=summary.winRateDeltaPctPoints;
+  assert.equal(diff.count,3);
+  assert.equal(diff.blocks,3);
+  assert.equal(diff.delta,200/3);
+  assert.deepEqual(diff.interval,[0,100]);
+  assert.ok(Math.abs(diff.delta-(summary.adaptiveTarget.winPct-summary.v11.winPct))<1e-10);
 });
 
 test('matched controls use the same second look and stop clock', () => {

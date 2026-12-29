@@ -82,6 +82,9 @@ export function replayAdaptive(periods, {lag=60, frictionBps=0}={}) {
 
 export function describe({quarters, decisions, series}) {
   const {v11, adaptive, adaptiveTarget} = series;
+  // Keep the same four-hour block draws for both metrics. Indicator means
+  // use percentage points, with exactly flat net returns counted as nonwins.
+  const winIndicators = events => events.map(({q,side,bps})=>({q,side,bps:bps>0?100:0}));
   function stats(events) {
     const n = events.length;
     const wins = events.filter(e => e.bps > 0).length;
@@ -94,6 +97,7 @@ export function describe({quarters, decisions, series}) {
     secondLooks:v11.filter(e => e.second).length,
     v11:stats(v11), adaptive:stats(adaptive), adaptiveTarget:stats(adaptiveTarget),
     adaptiveVsV11:paired(v11, adaptive), adaptiveTargetVsV11:paired(v11, adaptiveTarget),
+    winRateDeltaPctPoints:paired(winIndicators(v11),winIndicators(adaptiveTarget)),
     targetEffect:paired(adaptive, adaptiveTarget)};
 }
 
