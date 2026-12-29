@@ -1,14 +1,32 @@
-# BTC Closing Gap v11 · Paper research
+# BTC Closing Gap v12 · Paper research
 
-This Paper trial tests whether bursts of BTC trading volume help identify when to disagree with short-term prediction markets. The v10 signal reduced modeled losses compared with v9 on the combined sample. **Neither version covered trading costs.** The tables below use the historical pauses. Results for the v11 schedule require a separate replay and forward sample.
+**The revised rule won more often in replay and still lost money after fees.** The Paper trial compares both rules at the same times. It keeps the five-minute checks, quarter-hour exit deadline, position limits and drawdown alerts.
 
-## Drawdown alerts in v11
+## Matched comparison of v11 and v12
+
+When v11 disagrees with the Kalshi and Polymarket consensus, [the new rule](lib/adapt.mjs) checks earlier disagreements in the last 24 hours. Each observation measures the crowd's signed OKX return from the next minute open to the open one minute after the quarter ends. Only completed reference bars count. With at least eight observations, follow the crowd if the mean exceeds half its standard error. Otherwise keep v11. The threshold is exploratory. Reference observations include unfilled signals and remain separate from Paper results.
+
+The order attaches a 0.25% profit target and a 0.5% stop to the limit price. The target must cover both taker fees before funding. The first exit ends the trade. The host closes any remaining position at the quarter boundary.
+
+| Rule | Net wins in 1,414 matched windows | Win rate | Mean net bp per trade |
+| --- | ---: | ---: | ---: |
+| v11 | 406 | 28.71% | −9.520 |
+| Adaptive direction alone | 439 | 31.05% | −8.710 |
+| v12 with target | 497 | 35.15% | −8.677 |
+
+Direction changed in 273 windows. The target added 58 wins but only 0.033 bp to mean net return. The combined improvement of 0.844 bp had an exploratory 95% interval of −0.416 to +2.063 bp across 10,000 paired resamples of 92 four-hour blocks. A worse result remains plausible. Several variants were tested on these data, so this comparison cannot establish a profitable edge.
+
+[The replay](research/adaptive.mjs) covers three archives from Dec 14–29, 2026. Quarter closes in the third archive run from Dec 26 at 17:30 UTC through Dec 29 at 16:30 UTC. There were 1,642 unique quarters, 1,417 decisions and three missing price paths. Four of the priced decisions were second looks. With the third archive alone and no preceding history, v11 won 67 of 283 windows at −10.235 bp on average. Version 12 won 74 at −9.495 bp.
+
+Each trade has equal weight before sizing. Use the next minute open as the fill, offset the limit 2.5 bp in the trade direction and charge 5 bp on each fill. A minute touching both barriers counts as a stop. Gaps through the stop use the worse open. The main comparison assumes a 60-second time-exit delay. With zero or 120 seconds of delay, v12 averaged −8.938 or −8.837 bp respectively. Another 2 bp of round-trip costs put the 60-second case at −10.677 bp. The market data and execution limitations below apply. The historical pauses and sizing simulations below are separate experiments.
+
+## Drawdown alerts in v11 and v12
 
 The trial checks every five minutes. The four-hour alert triggers when losses from the trailing peak reach 1.5% of the daily base. The daily alert triggers at 1.95% from the peak since midnight in Barbados (04:00 UTC). Both calculations use settled returns after fees and include zero as a possible peak. At a $100 base the thresholds are $1.50 and $1.95.
 
 Each alert fires on a crossing and can fire again after drawdown falls below the threshold. Neither alert interrupts the schedule or resets the recovery ladder. More entries during drawdowns increase exposure to losses and fees. The $4,000 notional cap and 0.5% stop remain in place. The host must still enforce access restrictions, fresh quotes, one position at a time and one accepted order per quarter.
 
-## Signal and execution
+## Underlying v11 signal and execution
 
 A binary contract can strongly favor Up even if the remaining move from the current perpetual price is negative. [Kalshi describes its reference window](https://help.kalshi.com/en/articles/13823838-crypto-markets). The model uses an approximation to that window, with a different spot source. The two books can also have different opening benchmarks. Treat the gap as a testable directional indicator.
 
@@ -55,6 +73,7 @@ The replay, passive and compare scripts default to the v11 ledger. Each summary 
 
 ```sh
 node --test
+node research/adaptive.mjs ./earlier ./later ./recent
 node research/replay.mjs ./earlier okx
 node research/replay.mjs ./later okx
 node research/uncertainty.mjs ./later okx
@@ -78,4 +97,4 @@ Each input directory takes the following JSON objects. Keys representing time ar
 
 ## Forward review
 
-Compare all eligible windows, actual fills per day, rejected and missed entries, time beyond the exit deadline, fees, signed funding and net by settlement currency. Report primary and second decisions separately. Record threshold crossings and distinguish entries during elevated drawdown. Compare v11 with v10 on the same windows and include all extra fees. Keep alternative outcomes in research only. Never count a hypothetical fill in Paper performance.
+Compare all eligible windows, actual fills per day, rejected and missed entries, time beyond the exit deadline, fees, signed funding and net by settlement currency. Report primary and second decisions separately. Record threshold crossings and distinguish entries during elevated drawdown. Compare v12 with v11, adaptive direction alone and following consensus on the same windows. Report win rates alongside mean net return. Keep alternative outcomes in research only. Never count a hypothetical fill in Paper performance.
